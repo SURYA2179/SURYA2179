@@ -29,26 +29,42 @@ module traffic_light_controller #(
     localparam [2:0] EW_YELLOW = 3'd3;
     localparam [2:0] PED_WALK  = 3'd4;
 
-    reg [2:0]  state;
-    reg [31:0] timer;
-    reg        ped_pending;
+    // Compute minimum counter width needed to represent 0..(MAX_CYCLES - 1).
+    localparam integer MAX_NS_CYCLES  = (NS_GREEN_CYCLES > NS_YELLOW_CYCLES) ? NS_GREEN_CYCLES : NS_YELLOW_CYCLES;
+    localparam integer MAX_EW_CYCLES  = (EW_GREEN_CYCLES > EW_YELLOW_CYCLES) ? EW_GREEN_CYCLES : EW_YELLOW_CYCLES;
+    localparam integer MAX_VEH_CYCLES = (MAX_NS_CYCLES > MAX_EW_CYCLES) ? MAX_NS_CYCLES : MAX_EW_CYCLES;
+    localparam integer MAX_CYCLES     = (MAX_VEH_CYCLES > PED_WALK_CYCLES) ? MAX_VEH_CYCLES : PED_WALK_CYCLES;
+    localparam integer TIMER_WIDTH    = (MAX_CYCLES <= 1) ? 1 : $clog2(MAX_CYCLES);
+
+    localparam [TIMER_WIDTH-1:0] TIMER_ZERO      = {TIMER_WIDTH{1'b0}};
+    localparam [TIMER_WIDTH-1:0] NS_GREEN_LAST   = NS_GREEN_CYCLES  - 1;
+    localparam [TIMER_WIDTH-1:0] NS_YELLOW_LAST  = NS_YELLOW_CYCLES - 1;
+    localparam [TIMER_WIDTH-1:0] EW_GREEN_LAST   = EW_GREEN_CYCLES  - 1;
+    localparam [TIMER_WIDTH-1:0] EW_YELLOW_LAST  = EW_YELLOW_CYCLES - 1;
+    localparam [TIMER_WIDTH-1:0] PED_WALK_LAST   = PED_WALK_CYCLES  - 1;
+
+    reg [2:0]             state;
+    reg [TIMER_WIDTH-1:0] timer;
+    reg                   ped_pending;
 
     // State sequencing and cycle timer.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state       <= NS_GREEN;
-            timer       <= 32'd0;
+            timer       <= TIMER_ZERO;
             ped_pending <= 1'b0;
         end else begin
+            // A request sampled on the final cycle of PED_WALK intentionally
+            // keeps ped_pending asserted so another walk phase is scheduled.
             if (ped_request) begin
                 ped_pending <= 1'b1;
             end else if ((state == PED_WALK) &&
-                         (timer == PED_WALK_CYCLES - 1)) begin
+                         (timer == PED_WALK_LAST)) begin
                 ped_pending <= 1'b0;
             end
 
-            if (timer == phase_length(state) - 1) begin
-                timer <= 32'd0;
+            if (timer == phase_last_count(state)) begin
+                timer <= TIMER_ZERO;
                 case (state)
                     NS_GREEN:  state <= NS_YELLOW;
                     NS_YELLOW: state <= EW_GREEN;
@@ -68,17 +84,18 @@ module traffic_light_controller #(
         end
     end
 
-    // Return the duration of the active state. Parameters should be >= 1.
-    function [31:0] phase_length;
+    // Return the terminal counter value (duration - 1) for the active state.
+    // All cycle-count parameters must be >= 1.
+    function [TIMER_WIDTH-1:0] phase_last_count;
         input [2:0] current_state;
         begin
             case (current_state)
-                NS_GREEN:  phase_length = NS_GREEN_CYCLES;
-                NS_YELLOW: phase_length = NS_YELLOW_CYCLES;
-                EW_GREEN:  phase_length = EW_GREEN_CYCLES;
-                EW_YELLOW: phase_length = EW_YELLOW_CYCLES;
-                PED_WALK:  phase_length = PED_WALK_CYCLES;
-                default:   phase_length = NS_GREEN_CYCLES;
+                NS_GREEN:  phase_last_count = NS_GREEN_LAST;
+                NS_YELLOW: phase_last_count = NS_YELLOW_LAST;
+                EW_GREEN:  phase_last_count = EW_GREEN_LAST;
+                EW_YELLOW: phase_last_count = EW_YELLOW_LAST;
+                PED_WALK:  phase_last_count = PED_WALK_LAST;
+                default:   phase_last_count = NS_GREEN_LAST;
             endcase
         end
     endfunction

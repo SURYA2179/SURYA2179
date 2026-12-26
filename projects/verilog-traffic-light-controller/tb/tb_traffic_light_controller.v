@@ -139,8 +139,47 @@ module tb_traffic_light_controller;
 
         repeat (PED_WALK_CYCLES - 1) tick;
         check_outputs(RED, RED, 1'b1, "pedestrian walk holds for configured interval");
+
+        // Edge case: request asserted on the final cycle of PED_WALK should
+        // remain pending and be serviced after the next vehicle cycle.
+        ped_request = 1'b1;
         tick;
+        ped_request = 1'b0;
         check_outputs(GREEN, RED, 1'b0, "controller returns to NS green after walk");
+
+        repeat (NS_GREEN_CYCLES) tick;
+        repeat (NS_YELLOW_CYCLES) tick;
+        repeat (EW_GREEN_CYCLES) tick;
+        repeat (EW_YELLOW_CYCLES) tick;
+        check_outputs(RED, RED, 1'b1, "re-latched walk request serviced next cycle");
+
+        // Reset and test request asserted on the final cycle of EW_YELLOW.
+        @(negedge clk);
+        rst_n = 1'b0;
+        ped_request = 1'b0;
+        repeat (2) tick;
+        @(negedge clk);
+        rst_n = 1'b1;
+        #1;
+
+        repeat (NS_GREEN_CYCLES) tick;
+        repeat (NS_YELLOW_CYCLES) tick;
+        repeat (EW_GREEN_CYCLES) tick;
+        repeat (EW_YELLOW_CYCLES - 1) tick;
+        ped_request = 1'b1;
+        tick;
+        ped_request = 1'b0;
+        check_outputs(RED, RED, 1'b1, "request on final EW yellow cycle enters walk");
+
+        // Verify timer width is minimized for the configured default cycles (max 5 -> 3 bits).
+        checks = checks + 1;
+        if (dut.TIMER_WIDTH !== 3) begin
+            $display("FAIL: expected TIMER_WIDTH=3 for max 5 cycles, got %0d", dut.TIMER_WIDTH);
+            $fatal(1, "Timer width mismatch");
+        end else begin
+            $display("PASS: timer width minimized to %0d bits for max %0d cycles",
+                     dut.TIMER_WIDTH, dut.MAX_CYCLES);
+        end
 
         $display("PASS: all %0d directed output checks completed.", checks);
         $display("PASS: safety invariants remained satisfied.");

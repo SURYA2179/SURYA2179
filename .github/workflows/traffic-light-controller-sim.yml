@@ -51,4 +51,4 @@ jobs:
             projects/verilog-traffic-light-controller/simulation.log
             projects/verilog-traffic-light-controller/traffic_light_controller.vcd
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90

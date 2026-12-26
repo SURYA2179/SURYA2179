@@ -1,6 +1,6 @@
 # Verilog Traffic Light Controller with Pedestrian Request
 
-[![Traffic-light RTL simulation](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml)
+[![Traffic-light RTL simulation](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml)
 
 A small, synthesizable Verilog RTL project demonstrating an FSM-based two-road traffic light controller with a latched pedestrian request.
 
@@ -9,8 +9,8 @@ A small, synthesizable Verilog RTL project demonstrating an FSM-based two-road t
 - Four vehicle-light phases: north-south green/yellow and east-west green/yellow.
 - A pedestrian-walk phase that holds both vehicle directions red.
 - A pending-request flag so a short pedestrian request is retained until it can be serviced.
-- Parameterized phase lengths for simulation and reuse.
-- A self-checking testbench that checks the expected phase sequence, request servicing, and safe light combinations.
+- Parameterized phase lengths with a minimum-width counter (`$clog2(MAX_CYCLES)`) to avoid oversized registers during synthesis.
+- A self-checking testbench (16 directed checks) covering phase sequencing, request latching and final-cycle edge cases, timer-width sizing, and safe light combinations.
 
 **Scope:** educational digital-design exercise only. It is not intended to control real traffic equipment.
 
