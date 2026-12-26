@@ -1,0 +1,145 @@
+[
+  {
+    "day": 2,
+    "slug": "uart-tx-rx",
+    "title": "UART TX/RX Controller with Parameterized Baud Rate",
+    "focus": "FSMs, baud-rate tick generation, 8N1 framing, optional parity, loopback verification",
+    "goals": [
+      "Implement parameterized clock-divider baud generator (CLOCK_FREQ, BAUD_RATE)",
+      "Implement 8N1 UART transmitter and oversampled (16x) receiver FSMs",
+      "Build self-checking loopback testbench testing random bytes and framing-error detection"
+    ]
+  },
+  {
+    "day": 3,
+    "slug": "sync-fifo-fwft",
+    "title": "Synchronous FIFO with FWFT & Programmable Thresholds",
+    "focus": "Single-clock FIFO, almost-full/almost-empty flags, First-Word Fall-Through mode",
+    "goals": [
+      "Implement parameterized DATA_WIDTH and DEPTH with count output",
+      "Add programmable ALMOST_FULL and ALMOST_EMPTY watermarks",
+      "Verify simultaneous read/write at full, empty, and wraparound boundaries"
+    ]
+  },
+  {
+    "day": 4,
+    "slug": "round-robin-arbiter",
+    "title": "Parameterized Round-Robin Bus Arbiter",
+    "focus": "Fairness arbitration, masked priority logic, one-hot grant checks",
+    "goals": [
+      "Implement N-requestor round-robin arbiter with masked request rotation",
+      "Assert mutex / one-hot grant invariant and zero-starvation check in testbench",
+      "Verify back-to-back dynamic request patterns"
+    ]
+  },
+  {
+    "day": 5,
+    "slug": "axi4-lite-reg-slave",
+    "title": "AXI4-Lite Register Slave Interface",
+    "focus": "Valid/ready handshaking, control/status registers, protocol compliance",
+    "goals": [
+      "Implement 4x 32-bit RW/RO register bank with AXI4-Lite channels (AW, W, B, AR, R)",
+      "Handle independent AW/W arrival ordering and byte-enable WSTRB",
+      "Verify backpressure, write-readback, and SLVERR on invalid addresses"
+    ]
+  },
+  {
+    "day": 6,
+    "slug": "spi-master",
+    "title": "SPI Master Controller (CPOL/CPHA Modes 0-3)",
+    "focus": "Serial protocol timing, shift registers, configurable clock polarity/phase",
+    "goals": [
+      "Support parameterized CLK_DIV, DATA_WIDTH, CPOL, and CPHA",
+      "Model a simple SPI slave in the testbench for full-duplex checks",
+      "Verify all four SPI modes (0, 1, 2, 3) with randomized payloads"
+    ]
+  },
+  {
+    "day": 7,
+    "slug": "debounce-edge-detect",
+    "title": "Switch Debouncer & Edge Detector with CDC Sync",
+    "focus": "Asynchronous input synchronization, stability counter, rising/falling pulse detect",
+    "goals": [
+      "Chain 2-FF synchronizer -> stability counter -> rising/falling edge pulse detector",
+      "Verify noisy bounce glitches shorter than threshold are completely filtered",
+      "Verify clean single-cycle rising/falling pulses on sustained transitions"
+    ]
+  },
+  {
+    "day": 8,
+    "slug": "shift-add-multiplier",
+    "title": "Parameterized Sequential Shift-and-Add Multiplier",
+    "focus": "Datapath/control FSM split, area vs latency trade-off, scoreboard checks",
+    "goals": [
+      "Build multi-cycle N-bit unsigned/signed sequential multiplier with start/done handshake",
+      "Compare register count vs single-cycle combinational multiply in README",
+      "Verify edge cases (0, 1, max value, random pairs) against golden reference"
+    ]
+  },
+  {
+    "day": 9,
+    "slug": "leading-zero-counter",
+    "title": "Parameterized Priority Encoder & Leading-Zero Counter",
+    "focus": "Combinational tree/loop synthesis, valid flag, floating-point normalization building block",
+    "goals": [
+      "Implement parameterized WIDTH priority encoder and leading-zero count (LZC)",
+      "Verify all-zeros, all-ones, single-bit walking-one, and random patterns",
+      "Document combinational depth trade-offs"
+    ]
+  },
+  {
+    "day": 10,
+    "slug": "glitch-free-clk-mux",
+    "title": "Glitch-Free Asynchronous Clock Mux",
+    "focus": "CDC clock switching, negative-edge interlock, avoiding runt pulses",
+    "goals": [
+      "Implement classic dual-synchronizer interlocked glitch-free 2:1 clock mux",
+      "Monitor output pulse widths in testbench to catch any runt/glitch pulse",
+      "Stress sel switching across asynchronous unrelated clock ratios"
+    ]
+  },
+  {
+    "day": 11,
+    "slug": "seq-detector-compare",
+    "title": "Overlapping Sequence Detector (Mealy vs Moore)",
+    "focus": "FSM coding style comparison, output latency vs glitch immunity",
+    "goals": [
+      "Implement both Mealy and Moore detectors for a configurable pattern (e.g., 10110)",
+      "Verify overlapping sequences in a shared side-by-side testbench",
+      "Document state count and 1-cycle latency difference in README"
+    ]
+  },
+  {
+    "day": 12,
+    "slug": "true-dual-port-ram",
+    "title": "Byte-Enabled True Dual-Port Synchronous RAM",
+    "focus": "Memory modeling, byte-write enables, read-first vs write-first behavior",
+    "goals": [
+      "Implement parameterized DEPTH and byte-lane write enables",
+      "Explicitly document and verify same-address read/write collision behavior",
+      "Verify randomized dual-port access against golden memory array"
+    ]
+  },
+  {
+    "day": 13,
+    "slug": "crc8-generator",
+    "title": "CRC-8 Serial & Parallel Checksum Generator",
+    "focus": "LFSR polynomial math, error detection, throughput vs area trade-off",
+    "goals": [
+      "Implement serial (1-bit/cycle) and parallel (8-bit/cycle) CRC-8 modules",
+      "Cross-check both RTL implementations against each other on randomized frames",
+      "Verify single-bit and burst error detection"
+    ]
+  },
+  {
+    "day": 14,
+    "slug": "pipelined-alu",
+    "title": "2-Stage Pipelined 8-Bit ALU with Flags & Scoreboard",
+    "focus": "Pipeline registers, operand/opcode alignment, status flags (Z, C, V, N)",
+    "goals": [
+      "Implement ADD, SUB, AND, OR, XOR, SLT, SHL, SHR with registered pipeline stages",
+      "Generate accurate Zero, Carry, Overflow, and Negative flags",
+      "Verify sustained 1-op/cycle throughput with a pipelined golden scoreboard"
+    ]
+  }
+]

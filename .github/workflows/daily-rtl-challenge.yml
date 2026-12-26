@@ -1,0 +1,73 @@
+name: Daily RTL Challenge
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 AM IST daily
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open-next-challenge:
+    name: Open next daily RTL project issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Open next unstarted challenge issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          EXISTING_TITLES="$(gh issue list --state all --limit 100 --json title --jq '.[].title')"
+
+          python3 - "$EXISTING_TITLES" <<'PY'
+          import json, os, subprocess, sys
+
+          existing = set(line.strip() for line in sys.argv[1].splitlines() if line.strip())
+          with open("docs/daily-rtl-queue.json", "r", encoding="utf-8") as f:
+              queue = json.load(f)
+
+          for item in queue:
+              title = f"Day {item['day']}: {item['title']} ({item['slug']})"
+              proj_path = f"projects/{item['slug']}"
+              if title in existing or os.path.isdir(proj_path):
+                  continue
+
+              goals_md = "\n".join(f"- [ ] {g}" for g in item["goals"])
+              body = f"""## Daily RTL Challenge — Day {item['day']}
+
+          **Project slug:** `{item['slug']}`
+          **Focus:** {item['focus']}
+
+          ### Implementation & Verification Goals
+          {goals_md}
+
+          ### Quick Start (1 Command)
+          ```bash
+          ./scripts/new_rtl_project.sh {item['slug']}
+          make -C projects/{item['slug']} all
+          ```
+
+          ### Definition of Done
+          - [ ] Zero warnings under `iverilog -g2012 -Wall`
+          - [ ] Self-checking testbench passes locally and in GitHub Actions CI
+          - [ ] README updated with architecture notes, verification summary, and limitations
+          - [ ] Pull request reviewed and merged to `main`
+          - [ ] Featured in root `README.md` (optional)
+          """
+              # Dedent heredoc-style indentation cleanly
+              body = "\n".join(line.lstrip() for line in body.splitlines())
+              subprocess.run(
+                  ["gh", "issue", "create", "--title", title, "--body", body],
+                  check=True,
+              )
+              print(f"Opened issue: {title}")
+              break
+          else:
+              print("All 14-day RTL challenges are already opened or implemented!")
+          PY
