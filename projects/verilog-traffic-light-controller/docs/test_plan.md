@@ -19,6 +19,9 @@ Check the externally visible behavior of the parameterized Verilog traffic-light
 | TC-09 | Pedestrian interval expires | Walk deasserts and NS green resumes |
 | TC-10 | Safety monitor | Both directions are never green at once; walk only occurs when both are red |
 | TC-11 | Simulation progress | Testbench ends before its timeout guard |
+| TC-12 | `ped_request` on final cycle of EW yellow | Transitions directly into pedestrian walk without losing the request |
+| TC-13 | `ped_request` on final cycle of pedestrian walk | Returns to NS green and keeps request pending for the next cycle |
+| TC-14 | Timer bit-width check | `TIMER_WIDTH` equals `$clog2(MAX_CYCLES)` (3 bits for default max 5 cycles) |
 
 ## Pass/fail criteria
 

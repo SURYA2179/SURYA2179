@@ -37,7 +37,7 @@ A separate, shareable RTL portfolio project featuring a parameterized traffic-li
 
 [![Traffic-light RTL simulation](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml)
 
-[Project source and verification plan](https://github.com/SURYA2179/SURYA-/tree/main/projects/verilog-traffic-light-controller) · [Latest successful simulation run](https://github.com/SURYA2179/SURYA-/actions/runs/40168310846)
+[Project source and verification plan](https://github.com/SURYA2179/SURYA-/tree/main/projects/verilog-traffic-light-controller) · [Simulation workflow runs](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml)
 
 ### FPGA–TinyML Speech Command Recognition
 **FPGA · Embedded AI · Signal Processing**
