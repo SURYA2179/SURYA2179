@@ -7,8 +7,8 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/surya-gs-a433ab331)
 [![GitHub](https://img.shields.io/badge/GitHub-SURYA2179-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SURYA2179)
-[![Traffic-light RTL CI](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](https://github.com/SURYA2179/SURYA-/blob/main/LICENSE)
+[![Traffic-light RTL CI](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](https://github.com/SURYA2179/SURYA2179/blob/main/LICENSE)
 [![Focus](https://img.shields.io/badge/Seeking-Semiconductor%20Internships-0F766E?style=flat-square)](#career-interests)
 
 </div>
@@ -71,7 +71,7 @@ A synthesizable, portfolio-ready RTL module with documented verification rigor a
 - **Verification Rigor:** Self-checking testbench executing **16 directed checks** including safety invariants (no conflicting greens, `walk` only when both roads are red), final-cycle request edge cases on `EW_YELLOW` and `PED_WALK`, and counter bit-width verification.
 - **Reproducible CI:** Automated **Icarus Verilog 12.0** (`-g2012 -Wall`) workflow archiving `compile.log`, `simulation.log`, and `.vcd` waveform evidence for 90 days.
 
-> **Links:** [Source & Verification Plan](https://github.com/SURYA2179/SURYA-/tree/main/projects/verilog-traffic-light-controller) · [Test Plan](https://github.com/SURYA2179/SURYA-/blob/main/projects/verilog-traffic-light-controller/docs/test_plan.md) · [Simulation Evidence](https://github.com/SURYA2179/SURYA-/blob/main/projects/verilog-traffic-light-controller/docs/evidence.md) · [CI Runs](https://github.com/SURYA2179/SURYA-/actions/workflows/traffic-light-controller-sim.yml)
+> **Links:** [Source & Verification Plan](https://github.com/SURYA2179/SURYA2179/tree/main/projects/verilog-traffic-light-controller) · [Test Plan](https://github.com/SURYA2179/SURYA2179/blob/main/projects/verilog-traffic-light-controller/docs/test_plan.md) · [Simulation Evidence](https://github.com/SURYA2179/SURYA2179/blob/main/projects/verilog-traffic-light-controller/docs/evidence.md) · [CI Runs](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml)
 
 ---
 

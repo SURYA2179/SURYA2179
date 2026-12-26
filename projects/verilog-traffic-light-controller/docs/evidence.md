@@ -4,7 +4,7 @@
 
 **Status: PASS** — GitHub Actions completed the RTL compile and self-checking simulation successfully on **2026-10-25**.
 
-- **Workflow run:** https://github.com/SURYA2179/SURYA-/actions/runs/40168310846 (later workflow run on `main`: https://github.com/SURYA2179/SURYA-/actions/runs/40170011986)
+- **Workflow run:** https://github.com/SURYA2179/SURYA2179/actions/runs/40168310846 (later workflow run on `main`: https://github.com/SURYA2179/SURYA2179/actions/runs/40170011986)
 - **Tested source commit:** db50c004f1d5f77ae59943fb575d919c03cf5319
 - **Simulator:** Icarus Verilog 12.0-2build2 on the GitHub-hosted Ubuntu runner
 - **Result:** all 13 directed output checks passed; safety invariants remained satisfied.
