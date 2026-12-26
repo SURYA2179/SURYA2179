@@ -1,0 +1,55 @@
+name: Async-FIFO CDC simulation
+
+on:
+  push:
+    paths:
+      - 'projects/async-fifo-cdc/**'
+      - '.github/workflows/async-fifo-cdc-sim.yml'
+  pull_request:
+    paths:
+      - 'projects/async-fifo-cdc/**'
+      - '.github/workflows/async-fifo-cdc-sim.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    name: CDC Regression (${{ matrix.scenario }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - sim_fast_wr
+          - sim_fast_rd
+          - sim_equal_clk
+    defaults:
+      run:
+        working-directory: projects/async-fifo-cdc
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Run ${{ matrix.scenario }}
+        run: |
+          set -o pipefail
+          make ${{ matrix.scenario }} 2>&1 | tee ${{ matrix.scenario }}.log
+
+      - name: Upload simulation log and waveform
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: async-fifo-${{ matrix.scenario }}-evidence
+          path: |
+            projects/async-fifo-cdc/${{ matrix.scenario }}.log
+            projects/async-fifo-cdc/async_fifo.vcd
+          if-no-files-found: warn
+          retention-days: 90

@@ -7,6 +7,7 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/surya-gs-a433ab331)
 [![GitHub](https://img.shields.io/badge/GitHub-SURYA2179-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SURYA2179)
+[![Async-FIFO CDC CI](https://github.com/SURYA2179/SURYA2179/actions/workflows/async-fifo-cdc-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA2179/actions/workflows/async-fifo-cdc-sim.yml)
 [![Traffic-light RTL CI](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](https://github.com/SURYA2179/SURYA2179/blob/main/LICENSE)
 [![Focus](https://img.shields.io/badge/Open%20To-RTL%20%2F%20ASIC%20Roles-0F766E?style=flat-square)](#career-interests)
@@ -61,7 +62,20 @@ flowchart LR
 
 ## Featured Engineering Work
 
-### 1. Verilog Traffic Light Controller with Pedestrian Request `Public · CI Verified`
+### 1. Parameterized Asynchronous FIFO with Gray-Code CDC `Public · New`
+**Verilog HDL · Clock Domain Crossing (CDC) · Self-Checking Scoreboard · GitHub Actions**
+
+Modular, synthesizable dual-clock FIFO targeting one of the core building blocks of multi-clock SoC / ASIC architectures.
+
+- **Modular Hierarchy:** `sync_2ff.v` (2-stage CDC synchronizer), `fifo_mem.v` (dual-clock array), `wr_ptr_full.v` / `rd_ptr_empty.v` (`(ADDR_WIDTH+1)`-bit binary/Gray pointers & conservative `full`/`empty` logic), and `async_fifo.v` top-level integration.
+- **CDC Verification Matrix:** Self-checking scoreboard testbench verified across **3 clock-ratio regressions** (`100/38.5 MHz`, `38.5/100 MHz`, and `100/100 MHz`) with **840/840** scoreboard & flag checks and **3,776** Gray-code single-bit transition checks passing with **0 warnings** (`iverilog -g2012 -Wall`).
+- **Edge Cases & Stress:** Reset state, exact fill/drain, overflow & underflow guards, X-propagation (`!==`) checks, and concurrent randomized dual-clock burst stress with `Makefile` + 90-day CI VCD artifacts.
+
+> **Links:** [Source & Architecture](https://github.com/SURYA2179/SURYA2179/tree/main/projects/async-fifo-cdc) · [CI Matrix Runs](https://github.com/SURYA2179/SURYA2179/actions/workflows/async-fifo-cdc-sim.yml)
+
+---
+
+### 2. Verilog Traffic Light Controller with Pedestrian Request `Public · CI Verified`
 **Verilog HDL · Parameterized FSM · Functional Verification · GitHub Actions**
 
 A synthesizable, portfolio-ready RTL module with documented verification rigor and automated regression execution.
@@ -75,7 +89,7 @@ A synthesizable, portfolio-ready RTL module with documented verification rigor a
 
 ---
 
-### 2. Confidential Digital ASIC Design Project `Private · Ongoing`
+### 3. Confidential Digital ASIC Design Project `Private · Ongoing`
 **Digital VLSI · Verilog RTL · Cadence EDA Flow**
 
 Ongoing private hardware-design exploration covering configurable FSM-based Verilog RTL development, functional verification, logic synthesis, timing analysis, and physical-design exploration using Cadence EDA tools.
@@ -84,7 +98,7 @@ Ongoing private hardware-design exploration covering configurable FSM-based Veri
 
 ---
 
-### 3. Real-Time FPGA TinyML Speech Command Recognition
+### 4. Real-Time FPGA TinyML Speech Command Recognition
 **FPGA · TinyML · AMD Vivado · Edge AI**
 
 - Designed a real-time speech-command recognition pipeline using a lightweight TinyML model deployed on FPGA hardware.

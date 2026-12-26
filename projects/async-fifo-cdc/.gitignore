@@ -1,0 +1,6 @@
+# Generated simulation outputs
+sim_fast_wr
+sim_fast_rd
+sim_equal_clk
+*.vcd
+*.log
