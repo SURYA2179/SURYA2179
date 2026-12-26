@@ -2,14 +2,14 @@
 
 # Surya GS
 
-**Aspiring ASIC / VLSI Design Engineer**  
-*RTL Design · Functional Verification · Logic Synthesis · Static Timing Analysis · Physical Design*
+**RTL Design · Digital ASIC · FPGA Engineering**  
+*Verilog HDL · Functional Verification · Logic Synthesis · Static Timing Analysis · Physical Design*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/surya-gs-a433ab331)
 [![GitHub](https://img.shields.io/badge/GitHub-SURYA2179-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SURYA2179)
 [![Traffic-light RTL CI](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml/badge.svg)](https://github.com/SURYA2179/SURYA2179/actions/workflows/traffic-light-controller-sim.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](https://github.com/SURYA2179/SURYA2179/blob/main/LICENSE)
-[![Focus](https://img.shields.io/badge/Seeking-Semiconductor%20Internships-0F766E?style=flat-square)](#career-interests)
+[![Focus](https://img.shields.io/badge/Open%20To-RTL%20%2F%20ASIC%20Roles-0F766E?style=flat-square)](#career-interests)
 
 </div>
 
@@ -17,14 +17,14 @@
 
 ## Profile Snapshot
 
-B.E. **Electronics and Communication Engineering** candidate at **Mahendra Engineering College** (Class of **2027**, CGPA **7.55 / 10**), focused on building disciplined, evidence-backed engineering skills across the digital **RTL-to-GDSII** flow.
+Final-year B.E. **Electronics and Communication Engineering** student at **Mahendra Engineering College**, Namakkal (**2023–2027**, CGPA **7.55 / 10**), specializing in **RTL design** and **digital VLSI systems** with practical exposure to Verilog HDL, simulation, functional verification, logic synthesis, and Cadence-based **RTL-to-GDSII** implementation workflows.
 
 | Area | Details |
 | :--- | :--- |
-| **Target Roles** | ASIC Design · RTL Design · Design Verification · Digital Design · Physical Design |
-| **Core Flow** | Synthesizable RTL → Self-Checking Verification → Synthesis → STA → Physical Design |
-| **HDLs & Languages** | Verilog HDL · SystemVerilog (fundamentals) · Python · C · C++ · Java |
-| **EDA Exposure** | Cadence Virtuoso, Genus, Innovus, Xcelium, Pegasus, PSpice · Icarus Verilog · GTKWave |
+| **Target Roles** | Entry-Level RTL Design Engineer · ASIC / Digital IC Design · Design Verification · Physical Design |
+| **Core Flow** | Synthesizable RTL → Functional Verification → Logic Synthesis → STA → Physical Design |
+| **HDLs & Languages** | Verilog HDL · SystemVerilog (fundamentals) · C · C++ · Python |
+| **EDA & FPGA Tools** | Cadence Xcelium, Genus, Innovus, Pegasus, Virtuoso, PSpice · AMD Vivado · Quartus · Icarus Verilog · GTKWave |
 | **Top Distinction** | **Rank 39 / 1,250 (Top 3%)** — NIT Jamshedpur × VLSI For All FPGA Hackathon (2025) |
 | **Location** | Namakkal, Tamil Nadu, India |
 
@@ -37,7 +37,7 @@ flowchart LR
     A["Spec & Architecture"] --> B["Verilog RTL<br/>(FSM, Parameters)"]
     B --> C["Verification<br/>(Icarus / Xcelium)"]
     C --> D["Logic Synthesis<br/>(Cadence Genus)"]
-    D --> E["Timing & PPA<br/>(STA Concepts)"]
+    D --> E["Timing & PPA<br/>(STA, RC-Delay)"]
     E --> F["Physical Design<br/>(Innovus / Pegasus)"]
     C -. "Logs & VCD<br/>Waveforms" .-> G["CI Evidence<br/>(GitHub Actions)"]
 ```
@@ -46,16 +46,16 @@ flowchart LR
 
 ## Technical Capabilities
 
-| Domain | Skills & Concepts |
+| Domain | Skills & Tools |
 | :--- | :--- |
-| **Digital & RTL Design** | Synthesizable Verilog HDL, parameterized modules, synchronous/asynchronous reset design, Moore/Mealy FSMs, minimum-width counter sizing (`$clog2`) |
+| **RTL & Digital Design** | Verilog HDL, RTL design, FSM-based control, digital logic design, parameterized modules, reset discipline, minimum-width counter sizing (`$clog2`), RTL simulation, logic synthesis |
 | **Functional Verification** | Self-checking testbenches, directed & corner-case stimulus, safety invariant monitors, X-propagation checks (`!==`), waveform debug (VCD / GTKWave), SystemVerilog fundamentals |
-| **Synthesis & Timing** | Logic synthesis fundamentals, Static Timing Analysis (STA), critical-path review, PPA (Power, Performance, Area) trade-off analysis |
-| **Physical Design** | Floorplanning, placement and routing fundamentals, DRC / LVS verification concepts |
-| **EDA & Automation** | Cadence Virtuoso, Genus, Innovus, Xcelium, Pegasus, PSpice · Icarus Verilog · Git/GitHub Actions · Python scripting for workflow automation |
-| **Software Foundations** | Python, C, C++, Java |
+| **Timing, Power & Physical Design** | Static timing analysis (basic), timing analysis, PPA (Power, Performance, Area) analysis, parasitic & RC-delay analysis, placement & routing exposure, DRC / LVS concepts |
+| **Device & Architecture Fundamentals** | CMOS fundamentals, CMOS device physics, FinFET fundamentals, computer & digital system fundamentals |
+| **EDA & FPGA Platforms** | Cadence Xcelium, Genus, Innovus, Pegasus, Virtuoso, PSpice · AMD Vivado · Quartus · Icarus Verilog · GitHub Actions |
+| **Programming & Dev Tools** | C, C++, Python · VS Code, Google Colab, PyCharm · Python scripting for workflow automation |
 
-<sub>*Listed tools and topics reflect structured training, academic coursework, and hands-on exposure; proficiency varies by tool and flow stage.*</sub>
+<sub>*Listed tools and topics reflect structured training, internships, and academic project exposure; proficiency varies by tool and flow stage.*</sub>
 
 ---
 
@@ -76,11 +76,20 @@ A synthesizable, portfolio-ready RTL module with documented verification rigor a
 ---
 
 ### 2. Confidential Digital ASIC Design Project `Private · Ongoing`
-**Digital VLSI · RTL Design · ASIC Methodologies**
+**Digital VLSI · Verilog RTL · Cadence EDA Flow**
 
-Ongoing private hardware-design exploration covering FSM-based Verilog RTL development, functional verification, synthesis, static timing concepts, and ASIC implementation workflows.
+Ongoing private hardware-design exploration covering configurable FSM-based Verilog RTL development, functional verification, logic synthesis, timing analysis, and physical-design exploration using Cadence EDA tools.
 
 *Source code, architecture details, and design-specific results are intentionally kept private.*
+
+---
+
+### 3. Real-Time FPGA TinyML Speech Command Recognition
+**FPGA · TinyML · AMD Vivado · Edge AI**
+
+- Designed a real-time speech-command recognition pipeline using a lightweight TinyML model deployed on FPGA hardware.
+- Integrated speech preprocessing, feature extraction, and command classification for low-latency edge inference.
+- Explored hardware acceleration for embedded inference compared with software-only processing.
 
 ---
 
@@ -88,7 +97,6 @@ Ongoing private hardware-design exploration covering FSM-based Verilog RTL devel
 
 | Project | Domain | Summary |
 | :--- | :--- | :--- |
-| **FPGA–TinyML Speech Command Recognition** | FPGA · Embedded AI · DSP | Exploring lightweight speech-command preprocessing, feature extraction, and hardware-oriented FPGA implementation trade-offs. |
 | **AI-Powered Smart Pen for Assistive Learning** | Assistive Tech · AI · Embedded | Concept exploration integrating sensor-assisted writing input with handwriting-pattern analysis and AI-guided feedback. |
 | **Fake News Detection** | Python · ML · NLP | Text preprocessing, feature extraction, and classification mini-project. *Recognized at INNOVAX-2025 Mini Project Expo (ECE, MEC).* |
 
@@ -99,22 +107,23 @@ Ongoing private hardware-design exploration covering FSM-based Verilog RTL devel
 ### Digital Electronics & VLSI Intern — Codec Technologies Pvt. Ltd.
 *November 2025 – February 2026*
 
-- Gained structured exposure to digital electronics and end-to-end VLSI design methodologies.
-- Explored RTL design, simulation, and synthesis workflows using Cadence EDA tools.
-- Studied module-level verification, logic optimization, and backend physical implementation concepts.
+- Worked on digital RTL design, simulation, and logic synthesis using Cadence EDA tools.
+- Developed and simulated digital modules focusing on functional correctness, timing behavior, and logic optimization.
+- Gained exposure to backend implementation stages including placement, routing, and power-performance-area (PPA) analysis.
+- Built practical understanding of CMOS design principles and the RTL-to-GDSII implementation flow.
 
 ### Embedded Systems Intern — Caliber Embedded Technologies India Pvt. Ltd.
 *June 2025*
 
-- Trained in embedded-system design, microcontroller architecture, and hardware interfacing.
-- Practiced embedded programming concepts and explored real-time system applications.
+- Completed hands-on training in embedded-system design, microcontrollers, embedded programming, and hardware interfacing.
+- Studied real-time embedded concepts and hardware–software interaction.
 
 ---
 
 ## Recognition & Technical Leadership
 
-- **Rank 39 / 1,250 (Top 3%)** — *AI/ML-Powered FPGA Design & Simulation Hackathon*, NIT Jamshedpur, Industry Academia Conclave 2025 (in collaboration with VLSI For All).
-- **Resource Person** — Delivered a technical session on *“High Performance System Design using EDA Tools”* at Mahendra Engineering College (March 9, 2026).
+- **Rank 39 / 1,250 (Top 3%)** — *AI/ML-Powered FPGA Design & Simulation Hackathon*, Industry Academia Conclave 2025, NIT Jamshedpur (with VLSI For All).
+- **Invited Resource Person** — Presented *“High Performance System Design using EDA Tools”* (Cadence-based VLSI workflows) at Mahendra Engineering College (March 9, 2026).
 - **Expo Recognition** — *INNOVAX-2025 Mini Project Expo*, Department of ECE, Mahendra Engineering College (*Fake News Detection*).
 
 ---
@@ -125,23 +134,23 @@ Ongoing private hardware-design exploration covering FSM-based Verilog RTL devel
 | :--- | :--- | :--- |
 | Cadence RTL-to-GDSII Flow v6.0 | Cadence | 2026 |
 | Cadence Basic Static Timing Analysis v3.0 | Cadence | 2026 |
-| Semiconductor Circuit Design & Simulation | VIT Vellore (sponsored by the British Council) | Jan 2026 |
-| VLSI for Beginners — 7-Day Training | VLSI For All | Jan 2026 |
+| Semiconductor Circuit Design and Simulation | VIT Vellore (sponsored by the British Council) | Jan 2026 |
+| VLSI for Beginners — 7-Day Training Program | VLSI For All | Jan 2026 |
 | Cadence SystemVerilog for Design and Verification v25.03 | Cadence | 2025 |
 | PIC Microcontroller Hands-on Training | PSG Institute of Technology (Yukta 2K25) | 2025 |
 
 ---
 
-## Current Engineering Priorities
+## Education
 
-- Author clean, synthesizable RTL modules with clear interfaces, reset discipline, and documented FSMs.
-- Build self-checking testbenches covering boundary and corner-case stimulus with reproducible logs and waveforms.
-- Deepen practical fluency in synthesis constraints, STA timing reports, and PPA trade-offs.
-- Expand Python automation scripts for EDA simulation and regression workflows.
+- **B.E. — Electronics and Communication Engineering** · Mahendra Engineering College, Namakkal (**2023–2027**, CGPA **7.55 / 10**)
+- **Higher Secondary (Class XII)** · Government Boys Higher Secondary School, Namagiripet (**2022**)
+
+---
 
 ## Career Interests
 
-Open to semiconductor **internships** and early-career engineering roles in **ASIC Design, RTL Design, Design Verification, Digital Design, and Physical Design**.
+Seeking **entry-level RTL Design Engineer** roles and semiconductor **internships** in **ASIC Design, Digital IC Design, Design Verification, and Physical Design**.
 
 ---
 
